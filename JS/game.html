@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Batu Gunting Kertas — Versi Elegan</title>
+    <style>
+      :root {
+        --bg1: #0b1020; /* latar gelap */
+        --bg2: #141a31; /* latar sekunder */
+        --card: #0f1428cc; /* glass */
+        --text: #e6ecff;
+        --muted: #9aa3c2;
+        --accent: #6ee7ff; /* cyan */
+        --accent-2: #a78bfa; /* violet */
+        --danger: #ff6b6b;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --shadow: 0 10px 25px rgba(0, 0, 0, 0.35),
+          0 6px 10px rgba(0, 0, 0, 0.25);
+        --radius: 22px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          "Helvetica Neue", Arial;
+        color: var(--text);
+        background: radial-gradient(
+            1200px 800px at 10% 10%,
+            #12193a 0%,
+            transparent 45%
+          ),
+          radial-gradient(1000px 900px at 90% 30%, #1e2657 0%, transparent 50%),
+          linear-gradient(180deg, var(--bg1), #0a0f1e 60%);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        overflow-x: hidden;
+      }
+
+      .app {
+        width: min(980px, 100%);
+        border-radius: var(--radius);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.05),
+          rgba(255, 255, 255, 0.02)
+        );
+        backdrop-filter: blur(12px);
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        position: relative;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: linear-gradient(
+          90deg,
+          rgba(110, 231, 255, 0.12),
+          rgba(167, 139, 250, 0.12)
+        );
+        border-top-left-radius: var(--radius);
+        border-top-right-radius: var(--radius);
+      }
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(
+            120% 120% at 30% 20%,
+            rgba(110, 231, 255, 0.35),
+            rgba(167, 139, 250, 0.3)
+          ),
+          linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.12),
+            rgba(255, 255, 255, 0.04)
+          );
+        box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.15),
+          0 6px 14px rgba(0, 0, 0, 0.3);
+        font-size: 22px;
+      }
+      .title {
+        font-weight: 700;
+        letter-spacing: 0.3px;
+      }
+      .title small {
+        display: block;
+        font-weight: 500;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .controls {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .btn {
+        cursor: pointer;
+        border: 0;
+        border-radius: 14px;
+        padding: 10px 14px;
+        font-weight: 600;
+        color: #0b1020;
+        background: linear-gradient(180deg, #ffffff, #e9f0ff);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        transition: transform 0.12s ease, box-shadow 0.12s ease,
+          filter 0.12s ease;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.02);
+        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.25);
+      }
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+
+      .content {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 20px;
+        padding: 22px;
+      }
+      @media (max-width: 860px) {
+        .content {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+      }
+
+      .score {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .chip {
+        border-radius: 16px;
+        padding: 10px 12px;
+        text-align: center;
+        font-weight: 700;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .chip small {
+        display: block;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.3px;
+      }
+
+      .arena {
+        display: grid;
+        gap: 18px;
+      }
+      .vs {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 12px;
+        align-items: center;
+      }
+      .fighter {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        padding: 14px;
+      }
+      .fighter h3 {
+        margin: 0 0 6px 0;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .pick {
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+      }
+
+      .big-vs {
+        font-weight: 900;
+        font-size: 18px;
+        color: var(--accent);
+        letter-spacing: 1.2px;
+      }
+
+      .choices {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .choice {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.08),
+          rgba(255, 255, 255, 0.02)
+        );
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s ease,
+          border-color 0.12s ease;
+        user-select: none;
+      }
+      .choice:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.25);
+        border-color: rgba(110, 231, 255, 0.35);
+      }
+      .choice .emoji {
+        font-size: 28px;
+      }
+      .choice .label {
+        font-weight: 700;
+      }
+
+      .result {
+        margin-top: 6px;
+        padding: 14px;
+        border-radius: 14px;
+        background: linear-gradient(
+          90deg,
+          rgba(110, 231, 255, 0.12),
+          rgba(167, 139, 250, 0.12)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        text-align: center;
+      }
+
+      .log {
+        height: 220px;
+        overflow: auto;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        padding: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+      }
+      .log-line {
+        opacity: 0.9;
+        margin: 2px 0;
+      }
+      .log-line small {
+        opacity: 0.75;
+      }
+
+      .footer {
+        padding: 16px 22px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .tag {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* Modal nama */
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(10, 15, 30, 0.6);
+        backdrop-filter: blur(6px);
+        z-index: 50;
+      }
+      .modal-card {
+        width: min(520px, 92%);
+        border-radius: 18px;
+        padding: 18px;
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: var(--shadow);
+      }
+      .modal h2 {
+        margin: 6px 0 12px 0;
+      }
+      .field {
+        display: flex;
+        gap: 10px;
+      }
+      .input {
+        flex: 1;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        padding: 12px 14px;
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        outline: none;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 8px;
+      }
+
+      .pulse {
+        animation: pulse 1.6s infinite;
+      }
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(110, 231, 255, 0.45);
+        }
+        70% {
+          box-shadow: 0 0 0 16px rgba(110, 231, 255, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(110, 231, 255, 0);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app" id="app">
+      <div class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">✂️</div>
+          <div class="title">
+            Batu Gunting Kertas
+            <small>Versi Elegan • PvC</small>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="btn-ganti-nama" title="Ganti Nama">
+            Ganti Nama
+          </button>
+          <button class="btn btn-ghost" id="btn-reset" title="Reset Skor">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- Kiri: Arena -->
+        <section class="card">
+          <div class="score">
+            <div class="chip">
+              <small>Menang</small><span id="sc-win">0</span>
+            </div>
+            <div class="chip">
+              <small>Seri</small><span id="sc-draw">0</span>
+            </div>
+            <div class="chip">
+              <small>Kalah</small><span id="sc-lose">0</span>
+            </div>
+          </div>
+
+          <div class="arena">
+            <div class="vs">
+              <div class="fighter">
+                <h3>Pemain: <span id="nama">Player</span></h3>
+                <div class="pick" id="pick-player">—</div>
+              </div>
+              <div class="big-vs">VS</div>
+              <div class="fighter">
+                <h3>Komputer</h3>
+                <div class="pick" id="pick-enemy">—</div>
+              </div>
+            </div>
+
+            <div class="choices">
+              <div
+                class="choice"
+                data-pil="1"
+                tabindex="0"
+                role="button"
+                aria-label="Pilih Batu"
+              >
+                <div class="emoji">🪨</div>
+                <div class="label">Batu</div>
+              </div>
+              <div
+                class="choice"
+                data-pil="2"
+                tabindex="0"
+                role="button"
+                aria-label="Pilih Gunting"
+              >
+                <div class="emoji">✂️</div>
+                <div class="label">Gunting</div>
+              </div>
+              <div
+                class="choice"
+                data-pil="3"
+                tabindex="0"
+                role="button"
+                aria-label="Pilih Kertas"
+              >
+                <div class="emoji">📜</div>
+                <div class="label">Kertas</div>
+              </div>
+            </div>
+
+            <div class="result" id="result">Pilih senjata untuk mulai!</div>
+          </div>
+        </section>
+
+        <!-- Kanan: Riwayat -->
+        <aside class="card">
+          <h3
+            style="margin: 4px 0 10px 0; color: var(--muted); font-weight: 600"
+          >
+            Riwayat Pertandingan
+          </h3>
+          <div class="log" id="log" aria-live="polite"></div>
+        </aside>
+      </div>
+
+      <div class="footer">
+        <div class="tag">
+          Tips: tekan 1=Batu, 2=Gunting, 3=Kertas di keyboard.
+        </div>
+        <div class="tag">Didesain untuk latihan JavaScript dasar ✨</div>
+      </div>
+    </div>
+
+    <!-- Modal Nama
+    <div class="modal" id="modal-nama" hidden>
+      <div class="modal-card">
+        <div class="logo pulse" style="margin-bottom: 10px">🎮</div>
+        <h2>Selamat Datang!</h2>
+        <p class="hint">Masukkan nama kamu untuk memulai permainan.</p>
+        <div class="field" style="margin-top: 10px">
+          <input
+            id="input-nama"
+            class="input"
+            placeholder="Tulis nama kamu..."
+            maxlength="24"
+          />
+          <button id="btn-mulai" class="btn">Mulai</button>
+        </div>
+      </div>
+    </div> -->
+
+    <script>
+      // ===== Utilitas teks/konversi =====
+      function senjataFromInput(pil) {
+        // menerima angka (1/2/3) atau string (batu/gunting/kertas)
+        const s = String(pil).trim().toLowerCase();
+        if (s === "1" || s === "batu") return "Batu";
+        if (s === "2" || s === "gunting") return "Gunting";
+        if (s === "3" || s === "kertas") return "Kertas";
+        return null;
+      }
+
+      function acakEnemy() {
+        return Math.floor(Math.random() * 3) + 1; // 1..3
+      }
+
+      function labelSenjata(num) {
+        return senjataFromInput(num);
+      }
+
+      function emojiSenjata(label) {
+        switch (label) {
+          case "Batu":
+            return "🪨";
+          case "Gunting":
+            return "✂️";
+          case "Kertas":
+            return "📜";
+          default:
+            return "❓";
+        }
+      }
+
+      // ===== Logika hasil =====
+      function hasilPertandingan(playerNum, enemyNum) {
+        // playerNum/enemyNum: 1 Batu, 2 Gunting, 3 Kertas
+        if (playerNum === enemyNum) return "Seri!";
+        if (
+          (playerNum === 1 && enemyNum === 2) ||
+          (playerNum === 2 && enemyNum === 3) ||
+          (playerNum === 3 && enemyNum === 1)
+        )
+          return "Menang!";
+        return "Kalah!";
+      }
+
+      // ===== State =====
+      const state = {
+        nama: localStorage.getItem("playerName") || "Player",
+        win: 0,
+        draw: 0,
+        lose: 0,
+      };
+
+      // ===== Elemen DOM =====
+      const elNama = document.getElementById("nama");
+      const elPickPlayer = document.getElementById("pick-player");
+      const elPickEnemy = document.getElementById("pick-enemy");
+      const elResult = document.getElementById("result");
+      const elWin = document.getElementById("sc-win");
+      const elDraw = document.getElementById("sc-draw");
+      const elLose = document.getElementById("sc-lose");
+      const elLog = document.getElementById("log");
+
+      const modal = document.getElementById("modal-nama");
+      const inputNama = document.getElementById("input-nama");
+      const btnMulai = document.getElementById("btn-mulai");
+      const btnGantiNama = document.getElementById("btn-ganti-nama");
+      const btnReset = document.getElementById("btn-reset");
+
+      // ===== Fungsi UI =====
+      function openModalNama() {
+        inputNama.value = state.nama === "Player" ? "" : state.nama;
+        modal.hidden = false;
+        inputNama.focus();
+      }
+
+      function closeModalNama() {
+        modal.hidden = true;
+      }
+
+      function setNama(n) {
+        const nama = n.trim();
+        state.nama = nama || "Player";
+        elNama.textContent = state.nama;
+        localStorage.setItem("playerName", state.nama);
+      }
+
+      function updateScoreboard() {
+        elWin.textContent = state.win;
+        elDraw.textContent = state.draw;
+        elLose.textContent = state.lose;
+      }
+
+      function logLine(text) {
+        const div = document.createElement("div");
+        div.className = "log-line";
+        div.innerHTML = text;
+        elLog.prepend(div); // terbaru di atas
+      }
+
+      function mainRound(playerNum) {
+        const enemyNum = acakEnemy();
+        const pLabel = labelSenjata(playerNum);
+        const eLabel = labelSenjata(enemyNum);
+
+        elPickPlayer.textContent = emojiSenjata(pLabel) + " " + pLabel;
+        elPickEnemy.textContent = emojiSenjata(eLabel) + " " + eLabel;
+
+        const hasil = hasilPertandingan(playerNum, enemyNum);
+        elResult.textContent = state.nama + " " + hasil;
+
+        if (hasil === "Menang!") state.win++;
+        else if (hasil === "Seri!") state.draw++;
+        else state.lose++;
+        updateScoreboard();
+
+        const stamp = new Date().toLocaleTimeString();
+        logLine(
+          `<small>${stamp}</small> — <b>${state.nama}</b> pilih <b>${pLabel}</b>, Komputer <b>${eLabel}</b> → <b>${hasil}</b>`
+        );
+      }
+
+      function resetGame() {
+        state.win = state.draw = state.lose = 0;
+        updateScoreboard();
+        elPickPlayer.textContent = "—";
+        elPickEnemy.textContent = "—";
+        elResult.textContent = "Pilih senjata untuk mulai!";
+        elLog.innerHTML = "";
+      }
+
+      // ===== Event: pilihan tombol =====
+      document.querySelectorAll(".choice").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = parseInt(btn.getAttribute("data-pil"));
+          mainRound(val);
+        });
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            btn.click();
+          }
+        });
+      });
+
+      // Keyboard shortcut 1/2/3
+      window.addEventListener("keydown", (e) => {
+        if (["1", "2", "3"].includes(e.key)) mainRound(parseInt(e.key));
+      });
+
+      // Nama handlers
+      btnMulai.addEventListener("click", () => {
+        const nama = inputNama.value.trim();
+        if (!nama) {
+          alert("Nama tidak boleh kosong!");
+          inputNama.focus();
+          return;
+        }
+        setNama(nama);
+        closeModalNama();
+        resetGame();
+      });
+
+      inputNama.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") btnMulai.click();
+      });
+
+      btnGantiNama.addEventListener("click", openModalNama);
+
+      // Reset
+      btnReset.addEventListener("click", resetGame);
+
+      // ===== Init =====
+      setNama(state.nama);
+      updateScoreboard();
+
+      // Buka modal hanya jika nama masih default "Player"
+
+      // ===== Init =====
+      if (!state.nama || state.nama === "Player") {
+        openModalNama();
+      } else {
+        closeModalNama();
+      }
+    </script>
+  </body>
+</html>
